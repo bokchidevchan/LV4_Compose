@@ -53,6 +53,10 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     // LiveData -> Compose State 변환
     implementation(libs.androidx.compose.runtime.livedata)
+    // MVI: viewModelScope
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    // MVI: Coroutines/Flow
+    implementation(libs.kotlinx.coroutines.android)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

@@ -28,6 +28,12 @@
             android:exported="false"
             android:label="MVVM Sample"
             android:theme="@style/Theme.LV4_Compose" />
+        <!-- MVI 샘플 액티비티 등록 -->
+        <activity
+            android:name=".mvi.ui.MviActivity"
+            android:exported="false"
+            android:label="MVI Sample"
+            android:theme="@style/Theme.LV4_Compose" />
     </application>
 
 </manifest>
