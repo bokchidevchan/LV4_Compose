@@ -34,6 +34,12 @@
             android:exported="false"
             android:label="MVI Sample"
             android:theme="@style/Theme.LV4_Compose" />
+        <!-- Circuit 샘플 액티비티 등록 -->
+        <activity
+            android:name=".circuit.counter.CircuitActivity"
+            android:exported="false"
+            android:label="Circuit Sample"
+            android:theme="@style/Theme.LV4_Compose" />
     </application>
 
 </manifest>

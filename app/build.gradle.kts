@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    id("kotlin-parcelize")
 }
 
 android {
@@ -57,6 +58,12 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     // MVI: Coroutines/Flow
     implementation(libs.kotlinx.coroutines.android)
+    // Circuit
+    implementation(libs.slack.circuit.runtime)
+    implementation(libs.slack.circuit.runtime.ui)
+    implementation(libs.slack.circuit.runtime.presenter)
+    implementation(libs.slack.circuit.foundation)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

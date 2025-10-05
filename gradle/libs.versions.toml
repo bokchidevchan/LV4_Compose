@@ -10,6 +10,8 @@ activityCompose = "1.11.0"
 composeBom = "2024.09.00"
 # Added: coroutines version
 kotlinxCoroutines = "1.9.0"
+# Added: Slack Circuit
+slackCircuit = "0.24.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -33,6 +35,13 @@ androidx-compose-runtime-livedata = { group = "androidx.compose.runtime", name =
 androidx-lifecycle-viewmodel-ktx = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-ktx", version.ref = "lifecycleRuntimeKtx" }
 # Added: kotlinx-coroutines-android for Flow/StateFlow
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "kotlinxCoroutines" }
+# Added: Slack Circuit foundation
+slack-circuit-foundation = { group = "com.slack.circuit", name = "circuit-foundation", version.ref = "slackCircuit" }
+# Added: Slack Circuit runtime
+slack-circuit-runtime = { group = "com.slack.circuit", name = "circuit-runtime", version.ref = "slackCircuit" }
+# Added: Slack Circuit runtime-ui and runtime-presenter
+slack-circuit-runtime-ui = { group = "com.slack.circuit", name = "circuit-runtime-ui", version.ref = "slackCircuit" }
+slack-circuit-runtime-presenter = { group = "com.slack.circuit", name = "circuit-runtime-presenter", version.ref = "slackCircuit" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

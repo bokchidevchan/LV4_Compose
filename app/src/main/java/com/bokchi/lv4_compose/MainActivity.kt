@@ -67,6 +67,17 @@ fun EntryScreen(modifier: Modifier = Modifier) {
         }) {
             Text("MVI 샘플 열기")
         }
+        Spacer(Modifier.height(12.dp))
+        Button(onClick = {
+            context.startActivity(
+                Intent(
+                    context,
+                    com.bokchi.lv4_compose.circuit.counter.CircuitActivity::class.java
+                )
+            )
+        }) {
+            Text("Circuit 샘플 열기")
+        }
     }
 }
 
