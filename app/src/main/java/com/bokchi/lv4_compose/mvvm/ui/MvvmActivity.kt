@@ -1,0 +1,19 @@
+package com.bokchi.lv4_compose.mvvm.ui
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import com.bokchi.lv4_compose.ui.theme.LV4_ComposeTheme
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            LV4_ComposeTheme {
+                MainScreen()
+            }
+        }
+    }
+}

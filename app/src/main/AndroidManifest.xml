@@ -22,6 +22,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- MVVM 샘플 액티비티 등록 (런처는 유지) -->
+        <activity
+            android:name=".mvvm.ui.MainActivity"
+            android:exported="false"
+            android:label="MVVM Sample"
+            android:theme="@style/Theme.LV4_Compose" />
     </application>
 
 </manifest>
