@@ -4,44 +4,43 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import com.bokchi.lv4_compose.data.EmailRepository
+import com.bokchi.lv4_compose.screen.inbox.InboxScreen
+import com.bokchi.lv4_compose.screen.inbox.InboxPresenter
+import com.bokchi.lv4_compose.screen.inbox.InboxUi
+import com.bokchi.lv4_compose.screen.detail.DetailScreen
+import com.bokchi.lv4_compose.screen.detail.DetailPresenter
+import com.bokchi.lv4_compose.screen.detail.DetailUi
 import com.bokchi.lv4_compose.ui.theme.LV4_ComposeTheme
+import com.slack.circuit.foundation.Circuit
+import com.slack.circuit.foundation.CircuitCompositionLocals
+import com.slack.circuit.foundation.NavigableCircuitContent
+import com.slack.circuit.foundation.rememberCircuitNavigator
+import com.slack.circuit.backstack.rememberSaveableBackStack
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        val emailRepo = EmailRepository()
+
+        val circuit = Circuit.Builder()
+            .addPresenterFactory(InboxPresenter.Factory(emailRepo))
+            .addPresenterFactory(DetailPresenter.Factory(emailRepo))
+            .addUi<InboxScreen, InboxScreen.State> { state, modifier -> InboxUi(state, modifier) }
+            .addUi<DetailScreen, DetailScreen.State> { state, modifier -> DetailUi(state, modifier) }
+            .build()
+
         setContent {
             LV4_ComposeTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                val backStack = rememberSaveableBackStack(root = InboxScreen)
+                val navigator = rememberCircuitNavigator(backStack)
+
+                CircuitCompositionLocals(circuit) {
+                    NavigableCircuitContent(navigator = navigator, backStack = backStack)
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    LV4_ComposeTheme {
-        Greeting("Android")
     }
 }

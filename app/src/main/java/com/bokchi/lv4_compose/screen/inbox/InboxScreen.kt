@@ -1,0 +1,20 @@
+package com.bokchi.lv4_compose.screen.inbox
+
+import com.bokchi.lv4_compose.model.Email
+import com.slack.circuit.runtime.CircuitUiEvent
+import com.slack.circuit.runtime.CircuitUiState
+import com.slack.circuit.runtime.screen.Screen
+import kotlinx.parcelize.Parcelize
+
+@Parcelize
+object InboxScreen : Screen {
+    data class State(
+        val emails: List<Email>,
+        val eventSink: (Event) -> Unit
+    ) : CircuitUiState
+
+    sealed class Event : CircuitUiEvent {
+        data class EmailClicked(val emailId: String) : Event()
+    }
+}
+
