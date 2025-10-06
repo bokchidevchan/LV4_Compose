@@ -10,7 +10,8 @@ import java.util.UUID
 @Parcelize
 data class AddFavoritesScreen(val externalId: UUID) : Screen, Parcelable {
     data class State(
-        val idText: String,
+        val isLoading: Boolean,
+        val data: String?,
         val eventSink: (Event) -> Unit
     ) : CircuitUiState
 
