@@ -13,6 +13,8 @@ enum class InitialChild { A, B }
 data class ParentScreen(val initial: InitialChild) : Screen, Parcelable {
     data class State(
         val child: Screen,
+        val photoUri: String?,
+        val onTakePhotoClick: () -> Unit,
         val eventSink: (Event) -> Unit
     ) : CircuitUiState
 

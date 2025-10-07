@@ -25,6 +25,8 @@ import com.bokchi.lv4_compose.screen.nested.NestedAUi
 import com.bokchi.lv4_compose.screen.nested.NestedAScreen
 import com.bokchi.lv4_compose.screen.nested.NestedBUi
 import com.bokchi.lv4_compose.screen.nested.NestedBScreen
+import com.bokchi.lv4_compose.screen.nested.TakePhotoScreen
+import com.bokchi.lv4_compose.screen.nested.TakePhotoUi
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,6 +42,7 @@ class MainActivity : ComponentActivity() {
             .addUi<ParentScreen, ParentScreen.State> { state, modifier -> ParentUi.Content(state, modifier) }
             .addUi<NestedAScreen, NestedAScreen.State> { state, modifier -> NestedAUi.Content(state, modifier) }
             .addUi<NestedBScreen, NestedBScreen.State> { state, modifier -> NestedBUi.Content(state, modifier) }
+            .addUi<TakePhotoScreen, TakePhotoScreen.State> { state, modifier -> TakePhotoUi.Content(state, modifier) }
             .addUi<AnotherScreen, AnotherScreen.State> { state, modifier -> AnotherUi.Content(state, modifier) }
             .build()
 

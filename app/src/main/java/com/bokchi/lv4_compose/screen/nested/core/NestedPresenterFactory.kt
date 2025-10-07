@@ -15,6 +15,7 @@ class NestedPresenterFactory : Presenter.Factory {
         is NestedAScreen -> NestedAPresenter(navigator)
         is NestedBScreen -> NestedBPresenter(navigator)
         is AnotherScreen -> AnotherPresenter(navigator)
+        is TakePhotoScreen -> TakePhotoPresenter(navigator)
         else -> null
     }
 }
