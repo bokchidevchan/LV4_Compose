@@ -14,5 +14,6 @@ data object HomeScreen : Screen, Parcelable {
 
     sealed class Event : CircuitUiEvent {
         data object AddFavoriteClicked : Event()
+        data object NestedExampleClicked : Event() // nested 예제 진입 이벤트 추가
     }
 }

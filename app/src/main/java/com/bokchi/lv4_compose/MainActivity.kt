@@ -16,6 +16,15 @@ import com.bokchi.lv4_compose.screen.sampleScreen.AddFavoritesScreen
 import com.bokchi.lv4_compose.screen.sampleScreen.AddFavoritesUi
 import com.slack.circuit.foundation.NavigableCircuitContent
 import com.slack.circuit.foundation.rememberCircuitNavigator
+import com.bokchi.lv4_compose.screen.nested.AnotherScreen
+import com.bokchi.lv4_compose.screen.nested.NestedPresenterFactory
+import com.bokchi.lv4_compose.screen.nested.ParentScreen
+import com.bokchi.lv4_compose.screen.nested.AnotherUi
+import com.bokchi.lv4_compose.screen.nested.ParentUi
+import com.bokchi.lv4_compose.screen.nested.NestedAUi
+import com.bokchi.lv4_compose.screen.nested.NestedAScreen
+import com.bokchi.lv4_compose.screen.nested.NestedBUi
+import com.bokchi.lv4_compose.screen.nested.NestedBScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -23,24 +32,22 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         val circuit = Circuit.Builder()
-            // sampleScreen: Home / AddFavorites 등록
             .addPresenterFactory(HomePresenter.Factory())
             .addPresenterFactory(AddFavoritesPresenter.Factory())
-            .addUi<HomeScreen, HomeScreen.State> { state, modifier ->
-                HomeUi.Content(state, modifier)
-            }
-            .addUi<AddFavoritesScreen, AddFavoritesScreen.State> { state, modifier ->
-                AddFavoritesUi.Content(state, modifier)
-            }
+            .addPresenterFactory(NestedPresenterFactory())
+            .addUi<HomeScreen, HomeScreen.State> { state, modifier -> HomeUi.Content(state, modifier) }
+            .addUi<AddFavoritesScreen, AddFavoritesScreen.State> { state, modifier -> AddFavoritesUi.Content(state, modifier) }
+            .addUi<ParentScreen, ParentScreen.State> { state, modifier -> ParentUi.Content(state, modifier) }
+            .addUi<NestedAScreen, NestedAScreen.State> { state, modifier -> NestedAUi.Content(state, modifier) }
+            .addUi<NestedBScreen, NestedBScreen.State> { state, modifier -> NestedBUi.Content(state, modifier) }
+            .addUi<AnotherScreen, AnotherScreen.State> { state, modifier -> AnotherUi.Content(state, modifier) }
             .build()
 
         setContent {
             LV4_ComposeTheme {
                 CircuitCompositionLocals(circuit) {
-
                     val backstack = rememberSaveableBackStack(root = HomeScreen)
                     val navigator = rememberCircuitNavigator(backstack)
-
                     NavigableCircuitContent(navigator, backstack)
                 }
             }

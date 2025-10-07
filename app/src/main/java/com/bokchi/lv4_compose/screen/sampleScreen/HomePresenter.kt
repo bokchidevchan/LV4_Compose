@@ -6,6 +6,8 @@ import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.presenter.Presenter
 import com.slack.circuit.runtime.screen.Screen
 import java.util.UUID
+import com.bokchi.lv4_compose.screen.nested.ParentScreen
+import com.bokchi.lv4_compose.screen.nested.InitialChild
 
 class HomePresenter(
     private val navigator: Navigator
@@ -17,6 +19,8 @@ class HomePresenter(
             when (event) {
                 HomeScreen.Event.AddFavoriteClicked ->
                     navigator.goTo(AddFavoritesScreen(UUID.randomUUID()))
+                HomeScreen.Event.NestedExampleClicked ->
+                    navigator.goTo(ParentScreen(InitialChild.A))
             }
         }
         return HomeScreen.State(eventSink)
