@@ -51,9 +51,12 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
 
-    // Circuit
+    // Circuit (navigation + overlay system)
     implementation(libs.circuit.foundation)
     implementation(libs.circuit.backstack)
+    implementation(libs.circuit.runtime)
+    implementation(libs.circuit.overlay)
+
     implementation(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.junit)
