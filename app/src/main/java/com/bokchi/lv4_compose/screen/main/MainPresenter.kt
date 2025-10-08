@@ -20,7 +20,9 @@ class MainPresenter(
 
         return MainScreen.State(selectedTab) { event ->
             when (event) {
-                is MainScreen.Event.TabSelected -> selectedTab = event.tab
+                is MainScreen.Event.TabSelected -> {
+                    selectedTab = event.tab
+                }
             }
         }
     }
@@ -33,4 +35,3 @@ class MainPresenter(
         ): Presenter<*>? = if (screen is MainScreen) MainPresenter(navigator) else null
     }
 }
-

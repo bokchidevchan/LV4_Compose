@@ -13,13 +13,17 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.bokchi.lv4_compose.screen.home.HomeUi
-import com.bokchi.lv4_compose.screen.mail.MailUi
-import com.bokchi.lv4_compose.screen.search.SearchUi
-import com.bokchi.lv4_compose.screen.setting.SettingUi
+import com.bokchi.lv4_compose.screen.home.HomeScreen
+import com.slack.circuit.backstack.rememberSaveableBackStack
+import com.slack.circuit.foundation.NavigableCircuitContent
+import com.slack.circuit.foundation.rememberCircuitNavigator
 
 @Composable
 fun MainUi(state: MainScreen.State, modifier: Modifier = Modifier) {
+
+    val backStack = rememberSaveableBackStack(HomeScreen)
+    val navigator = rememberCircuitNavigator(backStack)
+
     Scaffold(
         modifier = modifier,
         bottomBar = {
@@ -51,12 +55,10 @@ fun MainUi(state: MainScreen.State, modifier: Modifier = Modifier) {
             }
         }
     ) { padding ->
-        when (state.selectedTab) {
-            MainTab.Home -> HomeUi(Modifier.padding(padding))
-            MainTab.Search -> SearchUi(Modifier.padding(padding))
-            MainTab.Mail -> MailUi(Modifier.padding(padding))
-            MainTab.Setting -> SettingUi(Modifier.padding(padding))
-        }
+        NavigableCircuitContent(
+            navigator = navigator,
+            backStack = backStack,
+            modifier = Modifier.padding(padding)
+        )
     }
 }
-

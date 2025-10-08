@@ -4,6 +4,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import com.bokchi.lv4_compose.screen.detail.DetailPresenter
+import com.bokchi.lv4_compose.screen.detail.DetailScreen
+import com.bokchi.lv4_compose.screen.detail.DetailUi
+import com.bokchi.lv4_compose.screen.detail.DetailUiState
+import com.bokchi.lv4_compose.screen.home.HomePresenter
+import com.bokchi.lv4_compose.screen.home.HomeScreen
+import com.bokchi.lv4_compose.screen.home.HomeUi
 import com.bokchi.lv4_compose.screen.main.MainPresenter
 import com.bokchi.lv4_compose.screen.main.MainScreen
 import com.bokchi.lv4_compose.screen.main.MainUi
@@ -19,8 +26,16 @@ class MainActivity : ComponentActivity() {
 
         val circuit = Circuit.Builder()
             .addPresenterFactory(MainPresenter.Factory())
+            .addPresenterFactory(HomePresenter.Factory())
+            .addPresenterFactory(DetailPresenter.Factory())
             .addUi<MainScreen, MainScreen.State> { state, modifier ->
                 MainUi(state, modifier)
+            }
+            .addUi<HomeScreen, HomeScreen.State> { state, modifier ->
+                HomeUi(state, modifier)
+            }
+            .addUi<DetailScreen, DetailUiState> { state, modifier ->
+                DetailUi(state, modifier)
             }
             .build()
 
