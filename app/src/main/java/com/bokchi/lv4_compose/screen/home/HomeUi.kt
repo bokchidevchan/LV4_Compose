@@ -17,141 +17,158 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil.compose.rememberAsyncImagePainter
-import com.bokchi.lv4_compose.screen.home.HomeScreen
 import kotlinx.coroutines.delay
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Refresh
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeUi(state: HomeScreen.State, modifier: Modifier = Modifier) {
-    if (state.isLoading) {
-        Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator()
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("홈") },
+                actions = {
+                    IconButton(onClick = { state.eventSink(HomeScreen.Event.Reload) }) {
+                        Icon(Icons.Filled.Refresh, contentDescription = "새로고침")
+                    }
+                },
+                windowInsets = WindowInsets(0)
+            )
+        },
+        contentWindowInsets = WindowInsets(0)
+    ) { padding ->
+        if (state.isLoading) {
+            Box(modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator()
+            }
+            return@Scaffold
         }
-        return
-    }
 
-    // ✅ Compose 공식 Pager 사용
-    val pagerState = rememberPagerState(
-        initialPage = 0,
-        pageCount = { state.banners.size }
-    )
+        // ✅ Compose 공식 Pager 사용
+        val pagerState = rememberPagerState(
+            initialPage = 0,
+            pageCount = { state.banners.size }
+        )
 
-    // 자동 슬라이드
-    LaunchedEffect(pagerState, state.banners.size) {
-        while (true) {
-            delay(3000)
-            if (state.banners.isNotEmpty()) {
-                val next = (pagerState.currentPage + 1) % state.banners.size
-                pagerState.animateScrollToPage(next)
+        // 자동 슬라이드
+        LaunchedEffect(pagerState, state.banners.size) {
+            while (true) {
+                delay(3000)
+                if (state.banners.isNotEmpty()) {
+                    val next = (pagerState.currentPage + 1) % state.banners.size
+                    pagerState.animateScrollToPage(next)
+                }
             }
         }
-    }
 
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-        contentPadding = PaddingValues(bottom = 48.dp)
-    ) {
-        // 배너
-        if (state.banners.isNotEmpty()) {
-            item {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    HorizontalPager(
-                        state = pagerState,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(180.dp)
-                    ) { page ->
-                        val banner = state.banners[page]
-                        Image(
-                            painter = rememberAsyncImagePainter(banner.imageUrl),
-                            contentDescription = banner.title,
+        LazyColumn(
+            modifier = modifier.fillMaxSize().padding(padding),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            contentPadding = PaddingValues(bottom = 48.dp)
+        ) {
+            // 배너
+            if (state.banners.isNotEmpty()) {
+                item {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        HorizontalPager(
+                            state = pagerState,
                             modifier = Modifier
-                                .fillMaxSize()
-                                .clickable {
-                                    state.eventSink(HomeScreen.Event.BannerClicked(banner))
-                                },
-                            contentScale = ContentScale.Crop
-                        )
-                    }
-
-                    // 페이지 인디케이터 (간단한 점 표시)
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 8.dp),
-                        horizontalArrangement = Arrangement.Center
-                    ) {
-                        repeat(state.banners.size) { index ->
-                            val color =
-                                if (pagerState.currentPage == index)
-                                    MaterialTheme.colorScheme.primary
-                                else
-                                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
-
-                            Box(
+                                .fillMaxWidth()
+                                .height(180.dp)
+                        ) { page ->
+                            val banner = state.banners[page]
+                            Image(
+                                painter = rememberAsyncImagePainter(banner.imageUrl),
+                                contentDescription = banner.title,
                                 modifier = Modifier
-                                    .padding(4.dp)
-                                    .size(if (pagerState.currentPage == index) 10.dp else 8.dp)
-                                    .background(color, shape = MaterialTheme.shapes.small)
+                                    .fillMaxSize()
+                                    .clickable {
+                                        state.eventSink(HomeScreen.Event.BannerClicked(banner))
+                                    },
+                                contentScale = ContentScale.Crop
                             )
+                        }
+
+                        // 페이지 인디케이터 (간단한 점 표시)
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 8.dp),
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            repeat(state.banners.size) { index ->
+                                val color =
+                                    if (pagerState.currentPage == index)
+                                        MaterialTheme.colorScheme.primary
+                                    else
+                                        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
+
+                                Box(
+                                    modifier = Modifier
+                                        .padding(4.dp)
+                                        .size(if (pagerState.currentPage == index) 10.dp else 8.dp)
+                                        .background(color, shape = MaterialTheme.shapes.small)
+                                )
+                            }
                         }
                     }
                 }
             }
-        }
 
-        // 공지사항
-        if (state.notices.isNotEmpty()) {
-            item {
-                Text(
-                    text = "공지사항 📢",
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    modifier = Modifier.padding(horizontal = 16.dp)
-                )
-            }
-            items(state.notices) { notice ->
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
-                        .clickable { state.eventSink(HomeScreen.Event.NoticeClicked(notice)) }
-                ) {
-                    Row(
+            // 공지사항
+            if (state.notices.isNotEmpty()) {
+                item {
+                    Text(
+                        text = "공지사항 📢",
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    )
+                }
+                items(state.notices) { notice ->
+                    Card(
                         modifier = Modifier
-                            .padding(16.dp)
-                            .fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp)
+                            .clickable { state.eventSink(HomeScreen.Event.NoticeClicked(notice)) }
                     ) {
-                        Text(notice.title, style = MaterialTheme.typography.bodyLarge)
+                        Row(
+                            modifier = Modifier
+                                .padding(16.dp)
+                                .fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(notice.title, style = MaterialTheme.typography.bodyLarge)
+                        }
                     }
                 }
             }
-        }
 
-        // 인기 메일
-        if (state.emails.isNotEmpty()) {
-            item {
-                Text(
-                    text = "인기 메일 📬",
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    modifier = Modifier.padding(horizontal = 16.dp)
-                )
-            }
+            // 인기 메일
+            if (state.emails.isNotEmpty()) {
+                item {
+                    Text(
+                        text = "인기 메일 📬",
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    )
+                }
 
-            items(state.emails) { email ->
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
-                        .clickable { state.eventSink(HomeScreen.Event.EmailClicked(email)) }
-                ) {
-                    Row(
+                items(state.emails) { email ->
+                    Card(
                         modifier = Modifier
-                            .padding(16.dp)
-                            .fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp)
+                            .clickable { state.eventSink(HomeScreen.Event.EmailClicked(email)) }
                     ) {
-                        Text(email.title, style = MaterialTheme.typography.bodyLarge)
+                        Row(
+                            modifier = Modifier
+                                .padding(16.dp)
+                                .fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(email.title, style = MaterialTheme.typography.bodyLarge)
+                        }
                     }
                 }
             }
