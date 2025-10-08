@@ -6,6 +6,7 @@ import com.bokchi.lv4_compose.model.Notice
 import kotlinx.coroutines.delay
 
 object HomeRepository {
+
     // 캐시 데이터
     private var cachedBanners: List<Banner>? = null
     private var cachedEmails: List<Email>? = null
@@ -15,7 +16,12 @@ object HomeRepository {
     private var cacheTimestamp: Long? = null
     private const val CACHE_DURATION_MS = 10_000L
 
-    // 캐시가 만료되었는지 확인
+    // 캐시 유효성 체크 함수
+    private fun <T> getValidCacheOrNull(forceRefresh: Boolean, cache: T?): T? {
+        return if (!forceRefresh && !isCacheExpired()) cache else null
+    }
+
+    // 캐시 만료 여부 확인
     private fun isCacheExpired(): Boolean {
         val now = System.currentTimeMillis()
         val last = cacheTimestamp ?: return true
@@ -23,7 +29,8 @@ object HomeRepository {
     }
 
     suspend fun fetchBanners(forceRefresh: Boolean = false): List<Banner> {
-        if (!forceRefresh && !isCacheExpired() && cachedBanners != null) return cachedBanners!!
+        getValidCacheOrNull(forceRefresh, cachedBanners)?.let { return it }
+
         delay(1000)
         val data = listOf(
             Banner(1, "https://picsum.photos/800/300?random=1", "우리팀 주간 리포트"),
@@ -36,7 +43,8 @@ object HomeRepository {
     }
 
     suspend fun fetchPopularEmails(forceRefresh: Boolean = false): List<Email> {
-        if (!forceRefresh && !isCacheExpired() && cachedEmails != null) return cachedEmails!!
+        getValidCacheOrNull(forceRefresh, cachedEmails)?.let { return it }
+
         delay(1200)
         val data = listOf(
             Email(1, "우리팀 소식 📨", "이번 주 회의록과 팀 목표 요약입니다."),
@@ -51,7 +59,8 @@ object HomeRepository {
     }
 
     suspend fun fetchNotices(forceRefresh: Boolean = false): List<Notice> {
-        if (!forceRefresh && !isCacheExpired() && cachedNotices != null) return cachedNotices!!
+        getValidCacheOrNull(forceRefresh, cachedNotices)?.let { return it }
+
         delay(800)
         val data = listOf(
             Notice(1, "서비스 점검 안내", "6월 10일 02:00~04:00 서비스 점검이 있습니다."),
@@ -62,7 +71,7 @@ object HomeRepository {
         return data
     }
 
-    // ✅ 캐시 전체 초기화
+    // 캐시 전체 초기화
     fun clearCache() {
         cachedBanners = null
         cachedEmails = null
@@ -70,7 +79,7 @@ object HomeRepository {
         cacheTimestamp = null
     }
 
-    // ✅ 캐시 시간 갱신
+    // 캐시 시간 갱신
     private fun updateCacheTime() {
         cacheTimestamp = System.currentTimeMillis()
     }
