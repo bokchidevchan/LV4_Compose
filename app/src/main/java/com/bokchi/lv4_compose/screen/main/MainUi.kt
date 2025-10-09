@@ -16,6 +16,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import com.bokchi.lv4_compose.screen.home.HomeScreen
 import com.bokchi.lv4_compose.screen.search.SearchScreen
+import com.bokchi.lv4_compose.screen.mail.MailScreen
 import com.slack.circuit.backstack.rememberSaveableBackStack
 import com.slack.circuit.foundation.NavigableCircuitContent
 import com.slack.circuit.foundation.rememberCircuitNavigator
@@ -31,9 +32,7 @@ fun MainUi(state: MainScreen.State, modifier: Modifier = Modifier) {
         when (state.selectedTab) {
             MainTab.Home -> navigator.resetRoot(HomeScreen)
             MainTab.Search -> navigator.resetRoot(SearchScreen)
-            MainTab.Mail -> {
-                // TODO: 향후 구현 시 MailScreen으로 resetRoot
-            }
+            MainTab.Mail -> navigator.resetRoot(MailScreen)
             MainTab.Setting -> {
                 // TODO: 향후 구현 시 SettingScreen으로 resetRoot
             }

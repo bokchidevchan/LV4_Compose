@@ -14,6 +14,9 @@ import com.bokchi.lv4_compose.screen.search.SearchPresenter
 import com.bokchi.lv4_compose.screen.search.SearchScreen
 import com.bokchi.lv4_compose.screen.search.SearchState
 import com.bokchi.lv4_compose.screen.search.SearchUi
+import com.bokchi.lv4_compose.screen.mail.MailPresenter
+import com.bokchi.lv4_compose.screen.mail.MailScreen
+import com.bokchi.lv4_compose.screen.mail.MailUi
 import com.slack.circuit.foundation.Circuit
 
 fun provideAppCircuit(): Circuit {
@@ -21,6 +24,7 @@ fun provideAppCircuit(): Circuit {
         .installMain()
         .installHome()
         .installSearch()
+        .installMail()
         .installDetail()
         .build()
 }
@@ -44,6 +48,13 @@ private fun Circuit.Builder.installSearch(): Circuit.Builder = apply {
     addPresenterFactory(SearchPresenter.Factory())
     addUi<SearchScreen, SearchState> { state, modifier ->
         SearchUi(state, modifier)
+    }
+}
+
+private fun Circuit.Builder.installMail(): Circuit.Builder = apply {
+    addPresenterFactory(MailPresenter.Factory())
+    addUi<MailScreen, MailScreen.State> { state, modifier ->
+        MailUi(state, modifier)
     }
 }
 
