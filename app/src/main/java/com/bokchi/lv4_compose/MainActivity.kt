@@ -22,6 +22,7 @@ import com.bokchi.lv4_compose.ui.theme.LV4_ComposeTheme
 import com.slack.circuit.foundation.Circuit
 import com.slack.circuit.foundation.CircuitCompositionLocals
 import com.slack.circuit.foundation.CircuitContent
+import com.slack.circuit.overlay.ContentWithOverlays
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,7 +41,7 @@ class MainActivity : ComponentActivity() {
                 HomeUi(state, modifier)
             }
             .addUi<SearchScreen, SearchState> { state, modifier ->
-                SearchUi(modifier)
+                SearchUi(state, modifier)
             }
             .addUi<DetailScreen, DetailUiState> { state, modifier ->
                 DetailUi(state, modifier)
@@ -50,7 +51,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             LV4_ComposeTheme {
                 CircuitCompositionLocals(circuit) {
-                    CircuitContent(screen = MainScreen)
+                    ContentWithOverlays {
+                        CircuitContent(screen = MainScreen)
+                    }
                 }
             }
         }
