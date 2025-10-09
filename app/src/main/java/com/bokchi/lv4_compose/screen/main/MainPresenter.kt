@@ -10,9 +10,7 @@ import com.slack.circuit.runtime.Navigator
 import com.slack.circuit.runtime.presenter.Presenter
 import com.slack.circuit.runtime.screen.Screen
 
-class MainPresenter(
-    private val navigator: Navigator
-) : Presenter<MainScreen.State> {
+class MainPresenter : Presenter<MainScreen.State> {
 
     @Composable
     override fun present(): MainScreen.State {
@@ -21,7 +19,9 @@ class MainPresenter(
         return MainScreen.State(selectedTab) { event ->
             when (event) {
                 is MainScreen.Event.TabSelected -> {
+                    if (selectedTab == event.tab) return@State // 동일 탭이면 무시
                     selectedTab = event.tab
+                    // 화면 전환은 MainUi의 내부 navigator에서 처리
                 }
             }
         }
@@ -32,6 +32,6 @@ class MainPresenter(
             screen: Screen,
             navigator: Navigator,
             context: CircuitContext
-        ): Presenter<*>? = if (screen is MainScreen) MainPresenter(navigator) else null
+        ): Presenter<*>? = if (screen is MainScreen) MainPresenter() else null
     }
 }

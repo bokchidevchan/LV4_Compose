@@ -14,6 +14,10 @@ import com.bokchi.lv4_compose.screen.home.HomeUi
 import com.bokchi.lv4_compose.screen.main.MainPresenter
 import com.bokchi.lv4_compose.screen.main.MainScreen
 import com.bokchi.lv4_compose.screen.main.MainUi
+import com.bokchi.lv4_compose.screen.search.SearchPresenter
+import com.bokchi.lv4_compose.screen.search.SearchScreen
+import com.bokchi.lv4_compose.screen.search.SearchState
+import com.bokchi.lv4_compose.screen.search.SearchUi
 import com.bokchi.lv4_compose.ui.theme.LV4_ComposeTheme
 import com.slack.circuit.foundation.Circuit
 import com.slack.circuit.foundation.CircuitCompositionLocals
@@ -27,12 +31,16 @@ class MainActivity : ComponentActivity() {
         val circuit = Circuit.Builder()
             .addPresenterFactory(MainPresenter.Factory())
             .addPresenterFactory(HomePresenter.Factory())
+            .addPresenterFactory(SearchPresenter.Factory())
             .addPresenterFactory(DetailPresenter.Factory())
             .addUi<MainScreen, MainScreen.State> { state, modifier ->
                 MainUi(state, modifier)
             }
             .addUi<HomeScreen, HomeScreen.State> { state, modifier ->
                 HomeUi(state, modifier)
+            }
+            .addUi<SearchScreen, SearchState> { state, modifier ->
+                SearchUi(modifier)
             }
             .addUi<DetailScreen, DetailUiState> { state, modifier ->
                 DetailUi(state, modifier)

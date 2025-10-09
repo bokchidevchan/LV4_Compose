@@ -12,8 +12,10 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import com.bokchi.lv4_compose.screen.home.HomeScreen
+import com.bokchi.lv4_compose.screen.search.SearchScreen
 import com.slack.circuit.backstack.rememberSaveableBackStack
 import com.slack.circuit.foundation.NavigableCircuitContent
 import com.slack.circuit.foundation.rememberCircuitNavigator
@@ -23,6 +25,20 @@ fun MainUi(state: MainScreen.State, modifier: Modifier = Modifier) {
 
     val backStack = rememberSaveableBackStack(HomeScreen)
     val navigator = rememberCircuitNavigator(backStack)
+
+    // 탭 변경 시 내부 내비게이터로 화면 전환 처리
+    LaunchedEffect(state.selectedTab) {
+        when (state.selectedTab) {
+            MainTab.Home -> navigator.resetRoot(HomeScreen)
+            MainTab.Search -> navigator.resetRoot(SearchScreen)
+            MainTab.Mail -> {
+                // TODO: 향후 구현 시 MailScreen으로 resetRoot
+            }
+            MainTab.Setting -> {
+                // TODO: 향후 구현 시 SettingScreen으로 resetRoot
+            }
+        }
+    }
 
     Scaffold(
         modifier = modifier,
