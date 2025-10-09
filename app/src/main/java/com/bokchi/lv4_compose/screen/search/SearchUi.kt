@@ -1,5 +1,6 @@
 package com.bokchi.lv4_compose.screen.search
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -65,9 +66,10 @@ fun SearchUi(state: SearchState, modifier: Modifier = Modifier) {
                         items(state.results) { email ->
                             ListItem(
                                 headlineContent = { Text(email.title) },
-                                supportingContent = { Text(email.content) }
+                                supportingContent = { Text(email.content) },
+                                modifier = Modifier.clickable { state.eventSink(SearchState.Event.EmailClicked(email)) }
                             )
-                            Divider()
+                            HorizontalDivider()
                         }
                     }
                 }

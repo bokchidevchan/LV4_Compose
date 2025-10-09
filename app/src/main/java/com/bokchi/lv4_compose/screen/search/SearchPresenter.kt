@@ -10,6 +10,7 @@ import androidx.compose.runtime.derivedStateOf
 import com.bokchi.lv4_compose.data.HomeRepository
 import com.bokchi.lv4_compose.model.Email
 import com.bokchi.lv4_compose.screen.search.SearchState.Event
+import com.bokchi.lv4_compose.screen.detail.DetailScreen
 import com.slack.circuit.overlay.OverlayEffect
 import com.slack.circuit.runtime.CircuitContext
 import com.slack.circuit.runtime.Navigator
@@ -78,6 +79,7 @@ class SearchPresenter(
                 is Event.QueryChanged -> query = event.newQuery
                 is Event.FilterClick -> showFilter = true
                 is Event.FilterSelected -> selectedFilter = event.filter
+                is Event.EmailClicked -> navigator.goTo(DetailScreen(event.email.title, event.email.content))
             }
         }
     }

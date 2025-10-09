@@ -22,5 +22,6 @@ data class SearchState(
         data class QueryChanged(val newQuery: String) : Event
         data object FilterClick : Event
         data class FilterSelected(val filter: String) : Event
+        data class EmailClicked(val email: Email) : Event // 새로 추가: 아이템 클릭 이벤트
     }
 }
