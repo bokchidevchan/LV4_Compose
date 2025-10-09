@@ -1,16 +1,19 @@
 package com.bokchi.lv4_compose.screen.setting
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
+import android.os.Parcelable
+import com.slack.circuit.runtime.CircuitUiEvent
+import com.slack.circuit.runtime.CircuitUiState
+import com.slack.circuit.runtime.screen.Screen
+import kotlinx.parcelize.Parcelize
 
-@Composable
-fun SettingUi(modifier: Modifier = Modifier) {
-    Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text("설정 화면입니다 ⚙️")
+@Parcelize
+object SettingScreen : Screen, Parcelable {
+    data class State(
+        val isDarkMode: Boolean,
+        val eventSink: (Event) -> Unit
+    ) : CircuitUiState
+
+    sealed class Event : CircuitUiEvent {
+        data class ToggleDarkMode(val enabled: Boolean) : Event()
     }
 }
-
